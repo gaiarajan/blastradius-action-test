@@ -1,0 +1,28 @@
+services:
+  payment-api:
+    image: busybox
+    command: sleep infinity
+    depends_on:
+      - ledger-service
+      - notification-service
+
+  ledger-service:
+    image: busybox
+    command: sleep infinity
+    depends_on:
+      postgres-primary:
+        condition: service_healthy   # exercises the dict form
+
+  notification-service:
+    image: busybox
+    command: sleep infinity
+    links:
+      - redis:cache                  # exercises the links/alias form
+
+  postgres-primary:
+    image: busybox
+    command: sleep infinity
+
+  redis:
+    image: busybox
+    command: sleep infinity
