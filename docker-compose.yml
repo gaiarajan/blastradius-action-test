@@ -17,7 +17,7 @@ services:
     image: busybox
     command: sleep infinity
     links:
-      - redis:cache                  # exercises the links/alias form
+      - redis:cache                 
 
   postgres-primary:
     image: busybox
